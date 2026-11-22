@@ -88,7 +88,9 @@ class Connection
                 $microseconds = (int) (($remainingTimeout - $seconds) * 1_000_000);
             }
 
-            $result = stream_select($read, $write, $except, $seconds, $microseconds);
+            // EINTR (сигнал посреди ожидания) — штатный исход: false ниже
+            // ретраится; без @ PHP-warning улетает в error-handler и Sentry.
+            $result = @stream_select($read, $write, $except, $seconds, $microseconds);
 
             if ($result === false || $result === 0) {
                 // For non-blocking check (timeout=0), exit immediately
