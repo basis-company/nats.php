@@ -414,7 +414,7 @@ Testing on AMD Ryzen 5 3600X with nats running in docker gives about 370k rps fo
 
 You can run tests on your environment.
 ```bash
- % wget https://getcomposer.org/download/latest-stable/composer.phar
+ % wget --compression=auto https://getcomposer.org/download/latest-stable/composer.phar
 ...
 Saving to: ‘composer.phar’
 
