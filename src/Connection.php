@@ -229,7 +229,7 @@ class Connection
         $config = $this->config;
         $dsn = "$config->host:$config->port";
         $flags = STREAM_CLIENT_CONNECT;
-        $this->context = stream_context_create();
+        $this->context = stream_context_create(['socket' => ['tcp_nodelay' => true]]);
         $this->socket = @stream_socket_client($dsn, $error, $errorMessage, $config->timeout, $flags, $this->context);
 
         if ($error || !$this->socket) {
